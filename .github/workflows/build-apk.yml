@@ -31,7 +31,10 @@ jobs:
           rm -rf lib test
           cp -r /tmp/keep/lib lib
           cp /tmp/keep/pubspec.yaml pubspec.yaml
-
+      - name: Inspect Android permissions
+        run: |
+          echo "=== Android Manifest ==="
+          cat android/app/src/main/AndroidManifest.xml
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos --no-fatal-warnings
       - run: flutter build apk --release
